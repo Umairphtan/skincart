@@ -7,11 +7,21 @@ import Link from 'next/link';
 import { Button } from '@/components/btn';
 import { Input } from '@/components/input';
 import { Card, CardContent } from '@/components/card';
+import { 
+  User, 
+  Mail, 
+  Lock, 
+  ArrowRight, 
+  Sparkles,
+  Leaf,
+  Droplets
+} from 'lucide-react';
 
 export default function LoginPage() {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
 
@@ -31,142 +41,171 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col lg:flex-row items-center justify-center px-4 sm:px-6 lg:px-12 py-8 sm:py-12 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 overflow-hidden">
-      
-      {/* Left Decorative Elements */}
-      <div className="hidden lg:block absolute top-10 left-10 w-64 h-64 bg-gradient-to-r from-purple-200/20 to-pink-200/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      <div className="hidden xl:block absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-r from-blue-200/30 to-purple-200/30 rounded-full blur-3xl animate-pulse"></div>
+    <main className="min-h-screen flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8 overflow-hidden relative">
+      {/* Animated Background */}
+      <div className="absolute inset-0">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50"></div>
+        
+        {/* Floating Elements */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-pink-200/30 to-rose-200/30 rounded-full blur-xl animate-float1"></div>
+        <div className="absolute top-40 right-20 w-48 h-48 bg-gradient-to-r from-amber-200/20 to-peach-200/20 rounded-full blur-2xl animate-float2"></div>
+        <div className="absolute bottom-32 left-1/4 w-24 h-24 bg-gradient-to-r from-rose-300/40 to-pink-300/40 rounded-full blur-lg animate-float3"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-r from-peach-200/30 to-amber-200/30 rounded-full blur-xl animate-float4"></div>
+      </div>
 
-      <div className="w-full max-w-md sm:max-w-lg lg:max-w-xl xl:max-w-2xl space-y-8 z-10">
-        {/* Header Section */}
-        <div className="text-center">
-          <div className="mx-auto w-24 h-24 sm:w-28 sm:h-28 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-2xl">
-            <svg 
-              className="w-12 h-12 sm:w-14 sm:h-14 text-white" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                strokeWidth={1.5} 
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" 
-              />
-            </svg>
+      <div className="relative z-10 w-full max-w-md sm:max-w-lg lg:max-w-xl xl:max-w-2xl">
+        {/* Header */}
+        <div className="text-center mb-10 sm:mb-12 lg:mb-16">
+          <div className="mx-auto w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 bg-gradient-to-r from-pink-400 via-rose-400 to-amber-400 rounded-2xl flex items-center justify-center mb-6 shadow-2xl border-4 border-white/50">
+            <Droplets className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white drop-shadow-lg" />
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-3">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-gray-900 via-rose-900 to-pink-900 bg-clip-text text-transparent mb-4">
             Welcome Back
           </h1>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-md mx-auto">
-            Sign in to your account and continue your journey with us
+          <p className="text-lg sm:text-xl text-rose-700/80 font-medium max-w-md mx-auto leading-relaxed">
+            Glow up your skincare journey ✨
           </p>
         </div>
 
-        {/* Card */}
-        <Card className="shadow-2xl border-0 bg-white/80 backdrop-blur-xl">
+        {/* Main Card */}
+        <Card className="shadow-2xl border-0 bg-white/90 backdrop-blur-xl overflow-hidden">
           <CardContent className="p-6 sm:p-8 lg:p-10 space-y-6">
+            {/* Error Message */}
             {error && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-800 animate-in slide-in-from-top-2 duration-300">
-                <div className="flex items-start gap-2">
-                  <svg className="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                  </svg>
-                  {error}
+              <div className="p-4 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 rounded-2xl text-sm shadow-sm animate-in slide-in-from-top-2 duration-300">
+                <div className="flex items-start gap-3">
+                  <div className="w-2 h-2 bg-rose-400 rounded-full mt-2 flex-shrink-0 animate-pulse"></div>
+                  <span className="font-medium text-rose-800 leading-relaxed">{error}</span>
                 </div>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Email Input */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-rose-500" />
                   Email Address
                 </label>
-                <div className="relative">
+                <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                    </svg>
+                    <Mail className="h-5 w-5 text-rose-400 group-focus-within:text-rose-500 transition-colors" />
                   </div>
                   <Input
                     type="email"
-                    placeholder="Enter your email"
-                    className="pl-12 pr-4 py-3 w-full"
+                    placeholder="your@email.com"
+                    className="pl-12 pr-4 py-4 w-full text-lg border-2 border-rose-100 focus:border-rose-300 focus:ring-4 focus:ring-rose-100/50 rounded-2xl shadow-sm transition-all duration-300 bg-rose-50/50 hover:bg-rose-50"
                     value={credentials.email}
-                    onChange={(e) =>
-                      setCredentials({ ...credentials, email: e.target.value })
-                    }
+                    onChange={(e) => setCredentials({ ...credentials, email: e.target.value })}
                     required
                   />
                 </div>
               </div>
 
+              {/* Password Input */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <Lock className="w-4 h-4 text-rose-500" />
                   Password
                 </label>
-                <div className="relative">
+                <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
+                    <Lock className="h-5 w-5 text-rose-400 group-focus-within:text-rose-500 transition-colors" />
                   </div>
                   <Input
-                    type="password"
-                    placeholder="Enter your password"
-                    className="pl-12 pr-4 py-3 w-full"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="••••••••"
+                    className="pl-12 pr-12 py-4 w-full text-lg border-2 border-rose-100 focus:border-rose-300 focus:ring-4 focus:ring-rose-100/50 rounded-2xl shadow-sm transition-all duration-300 bg-rose-50/50 hover:bg-rose-50"
                     value={credentials.password}
-                    onChange={(e) =>
-                      setCredentials({ ...credentials, password: e.target.value })
-                    }
+                    onChange={(e) => setCredentials({ ...credentials, password: e.target.value })}
                     required
                   />
+                  <button
+                    type="button"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    <span className="sr-only">Toggle password visibility</span>
+                    <svg className="h-5 w-5 text-gray-400 hover:text-rose-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      {showPassword ? (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      ) : (
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21" />
+                      )}
+                    </svg>
+                  </button>
                 </div>
               </div>
 
+              {/* Submit Button */}
               <Button 
                 type="submit" 
-                className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="w-full h-14 text-lg font-bold bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:from-pink-600 hover:via-rose-600 hover:to-amber-600 shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none rounded-2xl border-0"
                 disabled={loading}
               >
                 {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin -ml-1 h-5 w-5" fill="none" viewBox="0 0 24 24">
+                  <>
+                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Signing in...
-                  </span>
+                    Signing you in...
+                  </>
                 ) : (
-                  'Sign In'
+                  <>
+                    login
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </>
                 )}
               </Button>
             </form>
 
-            <div className="text-center pt-4">
-              <p className="text-xs sm:text-sm text-gray-600">
-                Don't have an account?{' '}
+            {/* Footer Links */}
+            <div className="text-center space-y-3 pt-6">
+              <p className="text-sm text-gray-600">
+                New to GlowSkin?{' '}
                 <Link 
                   href="/signup" 
-                  className="font-semibold text-blue-600 hover:text-blue-700 hover:underline transition-colors duration-200"
+                  className="font-semibold text-rose-600 hover:text-rose-700 hover:underline transition-all duration-200 flex items-center justify-center gap-1 mx-auto"
                 >
-                  Sign up
+                  Create Account
+                  <Sparkles className="w-4 h-4" />
                 </Link>
               </p>
-              <p className="text-xs text-gray-500 mt-1">
-                Forgot password?{' '}
-                <Link href="/forgot-password" className="text-blue-600 hover:underline text-xs">
-                  Reset here
-                </Link>
-              </p>
+             
             </div>
           </CardContent>
         </Card>
 
-        <div className="text-center text-xs text-gray-500 sm:hidden pt-6">
-          <p>&copy; 2024 Your App. All rights reserved.</p>
-        </div>
+        {/* Bottom Text */}
+        <p className="text-center text-xs text-rose-500/70 mt-8 sm:mt-10">
+          ✨ Trusted by 50K+ glowing customers
+        </p>
       </div>
+
+      <style jsx>{`
+        @keyframes float1 {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        @keyframes float2 {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-30px) rotate(90deg); }
+        }
+        @keyframes float3 {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-15px) rotate(360deg); }
+        }
+        @keyframes float4 {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-25px) rotate(270deg); }
+        }
+        .animate-float1 { animation: float1 6s ease-in-out infinite; }
+        .animate-float2 { animation: float2 8s ease-in-out infinite; }
+        .animate-float3 { animation: float3 7s ease-in-out infinite; }
+        .animate-float4 { animation: float4 9s ease-in-out infinite; }
+      `}</style>
     </main>
   );
 }
